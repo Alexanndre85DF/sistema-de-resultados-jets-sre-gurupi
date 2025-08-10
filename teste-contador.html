@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste Contador - JETs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .btn:hover {
+      background: #1976D2;
+    }
+    .status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+    }
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    .info { background: #d1ecf1; color: #0c5460; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Teste do Sistema de Contagem</h1>
+    
+    <div class="test-section">
+      <h3>📊 Status do Contador</h3>
+      <div id="status">Carregando...</div>
+      <button class="btn" onclick="testarContador()">🔄 Testar Contador</button>
+      <button class="btn" onclick="limparSessao()">🗑️ Limpar Sessão</button>
+      <button class="btn" onclick="verificarFirebase()">🔥 Verificar Firebase</button>
+    </div>
+    
+    <div class="test-section">
+      <h3>📝 Logs</h3>
+      <div id="logs" style="background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; max-height: 300px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { db, ref, onValue, push } from './firebase-config.js';
+
+    // Função para adicionar log
+    function addLog(message, type = 'info') {
+      const logsDiv = document.getElementById('logs');
+      const timestamp = new Date().toLocaleTimeString();
+      const logEntry = document.createElement('div');
+      logEntry.innerHTML = `<span style="color: #666;">[${timestamp}]</span> ${message}`;
+      logsDiv.appendChild(logEntry);
+      logsDiv.scrollTop = logsDiv.scrollHeight;
+    }
+
+    // Função para testar o contador
+    window.testarContador = function() {
+      addLog('🧪 Iniciando teste do contador...', 'info');
+      
+      // Verificar localStorage
+      const sessionKey = localStorage.getItem('jetsVisitorSession');
+      addLog(`📱 Session Key: ${sessionKey || 'Nenhuma'}`, 'info');
+      
+      // Simular novo visitante
+      const sessionId = Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      addLog(`🆕 Nova Session ID: ${sessionId}`, 'info');
+      
+      // Adicionar ao Firebase
+      const novoVisitante = {
+        sessionId: sessionId,
+        timestamp: Date.now(),
+        userAgent: navigator.userAgent.substring(0, 100),
+        data: new Date().toLocaleDateString('pt-BR'),
+        hora: new Date().toLocaleTimeString('pt-BR'),
+        teste: true
+      };
+      
+      const visitantesRef = ref(db, 'visitantes');
+      push(visitantesRef, novoVisitante).then(() => {
+        addLog('✅ Visitante adicionado ao Firebase com sucesso!', 'success');
+        verificarFirebase();
+      }).catch(error => {
+        addLog(`❌ Erro ao adicionar visitante: ${error.message}`, 'error');
+      });
+    };
+
+    // Função para limpar sessão
+    window.limparSessao = function() {
+      localStorage.removeItem('jetsVisitorSession');
+      addLog('🗑️ Sessão limpa do localStorage', 'info');
+    };
+
+    // Função para verificar Firebase
+    window.verificarFirebase = function() {
+      addLog('🔥 Verificando dados no Firebase...', 'info');
+      
+      const visitantesRef = ref(db, 'visitantes');
+      onValue(visitantesRef, (snapshot) => {
+        let total = 0;
+        const visitantes = [];
+        
+        snapshot.forEach((child) => {
+          total++;
+          visitantes.push({
+            id: child.key,
+            ...child.val()
+          });
+        });
+        
+        addLog(`📊 Total de visitantes no Firebase: ${total}`, 'success');
+        
+        // Mostrar últimos 5 visitantes
+        const recentes = visitantes.slice(-5);
+        addLog('📋 Últimos 5 visitantes:', 'info');
+        recentes.forEach((visitante, index) => {
+          const data = new Date(visitante.timestamp).toLocaleString('pt-BR');
+          addLog(`   ${index + 1}. ${visitante.sessionId} - ${data}`, 'info');
+        });
+        
+        // Atualizar status
+        document.getElementById('status').innerHTML = `
+          <div class="status success">
+            ✅ Sistema funcionando!<br>
+            Total de visitantes: ${total}<br>
+            Última atualização: ${new Date().toLocaleTimeString('pt-BR')}
+          </div>
+        `;
+      }, (error) => {
+        addLog(`❌ Erro ao verificar Firebase: ${error.message}`, 'error');
+        document.getElementById('status').innerHTML = `
+          <div class="status error">
+            ❌ Erro ao conectar com Firebase<br>
+            ${error.message}
+          </div>
+        `;
+      });
+    };
+
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', function() {
+      addLog('🚀 Página carregada, iniciando testes...', 'info');
+      verificarFirebase();
+    });
+  </script>
+</body>
+</html> 

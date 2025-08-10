@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados JETs - SRE Gurupi</title>
+  
+  <!-- Open Graph Meta Tags para compartilhamento no WhatsApp -->
+  <meta property="og:title" content="Resultados JETs - SRE Gurupi">
+  <meta property="og:description" content="Jogos Escolares do Tocantins 2025 - SRE Gurupi. Acompanhe os resultados em tempo real!">
+  <meta property="og:image" content="https://resultadosjetsgpi.netlify.app/resultados.jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://resultadosjetsgpi.netlify.app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resultados JETs">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resultados JETs - SRE Gurupi">
+  <meta name="twitter:description" content="Jogos Escolares do Tocantins 2025 - SRE Gurupi. Acompanhe os resultados em tempo real!">
+  <meta name="twitter:image" content="https://resultadosjetsgpi.netlify.app/resultados.jpeg">
+  
+  <!-- Meta tags adicionais para melhor SEO -->
+  <meta name="description" content="Sistema de Resultados dos Jogos Escolares do Tocantins 2025 - SRE Gurupi. Acompanhe partidas, resultados e classificações em tempo real.">
+  <meta name="keywords" content="JETs, Jogos Escolares, Tocantins, SRE Gurupi, resultados, esportes, competição">
+  <meta name="author" content="SRE Gurupi">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .admin-link {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .avisos-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .avisos-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    .admin-link:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .tabs-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      background: #f8f9fa;
+      border-bottom: 1px solid #e9ecef;
+      gap: 1px;
+      padding: 5px;
+    }
+
+    .tab-button {
+      background: none;
+      border: none;
+      padding: 12px 15px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #6c757d;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      position: relative;
+      text-align: center;
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .tab-button:hover {
+      background: #e9ecef;
+      color: #495057;
+    }
+
+    .tab-button.active {
+      background: white;
+      color: #2196F3;
+      border-bottom: 3px solid #2196F3;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      min-height: 400px;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilos para sub-abas */
+    .sub-tabs {
+      display: flex;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border: 1px solid #e9ecef;
+    }
+
+    .sub-tab-button {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 12px 15px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #6c757d;
+      transition: all 0.3s ease;
+      text-align: center;
+      border-right: 1px solid #e9ecef;
+    }
+
+    .sub-tab-button:last-child {
+      border-right: none;
+    }
+
+    .sub-tab-button:hover {
+      background: #e9ecef;
+      color: #495057;
+    }
+
+    .sub-tab-button.active {
+      background: #2196F3;
+      color: white;
+      font-weight: 600;
+    }
+
+    .sub-tabs-content {
+      position: relative;
+    }
+
+    .sub-tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .sub-tab-content.active {
+      display: block;
+    }
+
+    .partida-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2196F3;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-height: 200px;
+    }
+
+    .partida-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Grid layout para os cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+      padding: 0 10px;
+    }
+
+    .cards-grid .partida-card {
+      margin-bottom: 0;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .partida-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .partida-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 8px;
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-agendada {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-em-andamento {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .status-finalizada {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .partida-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+      flex: 1;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+
+    .placar-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      flex: 1;
+    }
+
+    .equipe {
+      text-align: center;
+      flex: 1;
+    }
+
+    .equipe-nome {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 5px;
+    }
+
+    .equipe-placar {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #2196F3;
+    }
+
+    .vs-text {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #6c757d;
+      margin: 0 15px;
+    }
+
+    .partida-details {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .observacoes {
+      margin-top: 10px;
+      padding: 10px;
+      background: #e9ecef;
+      border-radius: 8px;
+      font-style: italic;
+      color: #6c757d;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6c757d;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      margin-bottom: 10px;
+      color: #495057;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #6c757d;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #2196F3;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: white;
+      opacity: 0.8;
+    }
+
+    /* Modal de Avisos */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 0;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .modal-body {
+      padding: 20px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .aviso-item {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 4px solid #2196F3;
+    }
+
+    .aviso-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .aviso-titulo {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .aviso-mensagem {
+      color: #6c757d;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .aviso-data {
+      font-size: 0.8rem;
+      color: #adb5bd;
+      text-align: right;
+    }
+
+    .sem-avisos {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6c757d;
+    }
+
+    .sem-avisos i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+
+    /* Estilos para Atletismo */
+    .atletas-container {
+      margin-top: 15px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border: 1px solid #e9ecef;
+    }
+
+    .atletas-container h4 {
+      margin-bottom: 12px;
+      color: #495057;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-bottom: 2px solid #2196F3;
+      padding-bottom: 8px;
+    }
+
+    .atleta-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      margin-bottom: 5px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+
+    .atleta-item:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+
+    .atleta-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .atleta-posicao {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-right: 10px;
+      min-width: 30px;
+      text-align: center;
+      color: #2196F3;
+    }
+
+    .atleta-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .atleta-nome {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 2px;
+      font-size: 0.85rem;
+    }
+
+    .atleta-escola {
+      font-size: 0.75rem;
+      color: #6c757d;
+    }
+
+    .atleta-marca {
+      font-weight: 600;
+      color: #2196F3;
+      font-size: 0.85rem;
+      text-align: right;
+      min-width: 70px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 1400px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .partida-card {
+        padding: 18px;
+      }
+
+      .partida-title {
+        font-size: 1.05rem;
+      }
+
+      .info-item {
+        font-size: 0.9rem;
+      }
+
+      .atletas-container {
+        padding: 10px;
+      }
+
+      .atleta-item {
+        padding: 8px;
+      }
+
+      .atleta-posicao {
+        font-size: 1rem;
+        min-width: 25px;
+      }
+
+      .atleta-nome {
+        font-size: 0.8rem;
+      }
+
+      .atleta-escola {
+        font-size: 0.7rem;
+      }
+
+      .atleta-marca {
+        font-size: 0.8rem;
+        min-width: 60px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+
+      .header p {
+        font-size: 1rem;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1px;
+        padding: 3px;
+      }
+      
+      .tab-button {
+        padding: 8px 6px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 12px;
+        padding: 0 5px;
+      }
+
+      .partida-card {
+        padding: 15px;
+        margin-bottom: 0;
+      }
+
+      .partida-title {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .partida-info {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .info-item {
+        font-size: 0.85rem;
+      }
+
+      .placar-container {
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .equipe-nome {
+        font-size: 1rem;
+      }
+
+      .equipe-placar {
+        font-size: 1.3rem;
+      }
+
+      .vs-text {
+        font-size: 1.2rem;
+        margin: 0 8px;
+      }
+
+      .atletas-container {
+        padding: 8px;
+        margin-top: 10px;
+      }
+
+      .atletas-container h4 {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+      }
+
+      .atleta-item {
+        padding: 6px;
+        margin-bottom: 4px;
+      }
+
+      .atleta-posicao {
+        font-size: 0.9rem;
+        min-width: 20px;
+        margin-right: 6px;
+      }
+
+      .atleta-nome {
+        font-size: 0.75rem;
+      }
+
+      .atleta-escola {
+        font-size: 0.65rem;
+      }
+
+      .atleta-marca {
+        font-size: 0.7rem;
+        min-width: 50px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tabs {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1px;
+      }
+      
+      .tab-button {
+        padding: 6px 8px;
+        font-size: 0.7rem;
+      }
+
+      .tab-content {
+        padding: 20px;
+      }
+
+      .partida-card {
+        padding: 20px;
+      }
+
+      .partida-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .partida-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .placar-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .vs-text {
+        margin: 10px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 8px;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+      }
+
+      .header p {
+        font-size: 0.9rem;
+      }
+
+      .admin-link {
+        font-size: 0.7rem;
+        top: 15px;
+        right: 15px;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 1px;
+        padding: 2px;
+      }
+
+      .tab-button {
+        padding: 6px 4px;
+        font-size: 0.65rem;
+      }
+
+      .tab-content {
+        padding: 10px;
+      }
+
+      .partida-card {
+        padding: 12px;
+        margin-bottom: 0;
+      }
+
+      .partida-title {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+
+      .partida-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+      }
+
+      .partida-info {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .info-item {
+        font-size: 0.8rem;
+        gap: 4px;
+      }
+
+      .placar-container {
+        padding: 10px;
+        gap: 6px;
+        flex-direction: column;
+      }
+
+      .equipe-nome {
+        font-size: 0.9rem;
+      }
+
+      .equipe-placar {
+        font-size: 1.2rem;
+      }
+
+      .vs-text {
+        font-size: 1rem;
+        margin: 6px 0;
+      }
+
+      .sub-tabs {
+        flex-direction: column;
+        margin-bottom: 15px;
+      }
+
+      .sub-tab-button {
+        border-right: none;
+        border-bottom: 1px solid #e9ecef;
+        padding: 10px 8px;
+        font-size: 0.8rem;
+      }
+
+      .sub-tab-button:last-child {
+        border-bottom: none;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 0 2px;
+      }
+
+      .footer {
+        margin-top: 20px;
+        font-size: 0.8rem;
+      }
+
+      .atletas-container {
+        padding: 6px;
+        margin-top: 8px;
+      }
+
+      .atletas-container h4 {
+        font-size: 0.75rem;
+        margin-bottom: 6px;
+        padding-bottom: 4px;
+      }
+
+      .atleta-item {
+        padding: 4px;
+        margin-bottom: 3px;
+      }
+
+      .atleta-posicao {
+        font-size: 0.8rem;
+        min-width: 18px;
+        margin-right: 4px;
+      }
+
+      .atleta-nome {
+        font-size: 0.7rem;
+      }
+
+      .atleta-escola {
+        font-size: 0.6rem;
+      }
+
+      .atleta-marca {
+        font-size: 0.65rem;
+        min-width: 40px;
+      }
+
+      .header-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .modal-content {
+        width: 95%;
+        margin: 10% auto;
+      }
+
+      .modal-header {
+        padding: 15px;
+      }
+
+      .modal-header h2 {
+        font-size: 1.1rem;
+      }
+
+      .modal-body {
+        padding: 15px;
+      }
+
+      /* Contador de visitantes discreto */
+      .visitor-counter {
+        position: fixed;
+        bottom: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 6px 10px;
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        opacity: 0.7;
+      }
+
+      .visitor-counter:hover {
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .visitor-counter .visitor-icon {
+        font-size: 0.8rem;
+      }
+
+      .visitor-counter .visitor-number {
+        font-weight: 600;
+      }
+    }
+
+    /* Contador de visitantes para desktop */
+    @media (min-width: 769px) {
+      .visitor-counter {
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Resultados JETs</h1>
+      <p>Jogos Escolares do Tocantins 2025- SRE Gurupi</p>
+      <div class="header-buttons">
+        <button id="avisosBtn" class="avisos-btn">📢 Avisos</button>
+        <a href="login.html" class="admin-link">Admin</a>
+      </div>
+    </div>
+
+    <div class="tabs-container">
+      <div class="tabs" id="tabs">
+        <!-- Tabs serão criadas dinamicamente -->
+      </div>
+
+      <div id="tab-contents">
+        <!-- Conteúdo das tabs será criado dinamicamente -->
+      </div>
+    </div>
+
+    <!-- Modal de Avisos -->
+    <div id="avisosModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📢 Avisos Importantes</h2>
+          <button class="close-btn" id="closeAvisos">&times;</button>
+        </div>
+        <div class="modal-body" id="avisosContent">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Carregando avisos...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2025 SRE Gurupi - Sistema de Resultados JETs</p>
+    </div>
+
+    <!-- Contador discreto de visitantes -->
+    <div id="visitorCounter" class="visitor-counter" style="display: none;">
+      <span class="visitor-icon">👤</span>
+      <span class="visitor-number" id="visitorNumber">0</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { db, ref, onValue, push } from './firebase-config.js';
+
+    const modalidades = [
+      { id: "futsal-masculino", nome: "Futsal Masculino", icon: "" },
+      { id: "futsal-feminino", nome: "Futsal Feminino", icon: "" },
+      { id: "volei-quadra-masculino", nome: "Vôlei de Quadra Masculino", icon: "" },
+      { id: "volei-quadra-feminino", nome: "Vôlei de Quadra Feminino", icon: "" },
+      { id: "volei-praia-masculino", nome: "Vôlei de Praia Masculino", icon: "" },
+      { id: "volei-praia-feminino", nome: "Vôlei de Praia Feminino", icon: "" },
+      { id: "handebol-masculino", nome: "Handebol Masculino", icon: "" },
+      { id: "handebol-feminino", nome: "Handebol Feminino", icon: "" },
+      { id: "tenis-mesa-masculino", nome: "Tênis de Mesa Masculino", icon: "" },
+      { id: "tenis-mesa-feminino", nome: "Tênis de Mesa Feminino", icon: "" },
+      { id: "xadrez-masculino", nome: "Xadrez Masculino", icon: "" },
+      { id: "xadrez-feminino", nome: "Xadrez Feminino", icon: "" },
+      { id: "atletismo-masculino", nome: "Atletismo Masculino", icon: "" },
+      { id: "atletismo-feminino", nome: "Atletismo Feminino", icon: "" }
+    ];
+
+    const tabsContainer = document.getElementById('tabs');
+    const tabContentsContainer = document.getElementById('tab-contents');
+
+    function getStatusBadge(status) {
+      const statusMap = {
+        'agendada': 'status-agendada',
+        'em-andamento': 'status-em-andamento',
+        'finalizada': 'status-finalizada'
+      };
+      return statusMap[status] || 'status-agendada';
+    }
+
+    function getStatusText(status) {
+      const statusMap = {
+        'agendada': 'Agendada',
+        'em-andamento': 'Em Andamento',
+        'finalizada': 'Finalizada'
+      };
+      return statusMap[status] || 'Agendada';
+    }
+
+    function formatPartidaCard(partida) {
+      const statusClass = getStatusBadge(partida.status);
+      const statusText = getStatusText(partida.status);
+      
+      // Verificar se é atletismo
+      if (partida.tipo === 'atletismo') {
+        let atletasHTML = '';
+        
+        if (partida.atletas && partida.atletas.length > 0) {
+          // Ordenar atletas por posição (se tiver posição)
+          const atletasOrdenados = [...partida.atletas].sort((a, b) => {
+            if (a.posicao && b.posicao) {
+              return a.posicao - b.posicao;
+            }
+            return 0;
+          });
+          
+          atletasHTML = `
+            <div class="atletas-container">
+                             <h4>Resultados dos Atletas</h4>
+              ${atletasOrdenados.map(atleta => {
+                                 let posicaoText;
+                                 if (atleta.posicao === 'nao-compareceu') {
+                                   posicaoText = 'Não Compareceu';
+                                 } else if (atleta.posicao) {
+                                   posicaoText = `${atleta.posicao}º`;
+                                 } else {
+                                   posicaoText = 'Aguardando';
+                                 }
+                
+                                 return `
+                   <div class="atleta-item">
+                     <div class="atleta-posicao">${posicaoText}</div>
+                     <div class="atleta-info">
+                       <div class="atleta-nome">${atleta.nome}</div>
+                       <div class="atleta-escola">${atleta.escola}</div>
+                     </div>
+                     <div class="atleta-marca">${atleta.marca || 'Aguardando'}</div>
+                   </div>
+                 `;
+              }).join('')}
+            </div>
+          `;
+        }
+        
+        return `
+          <div class="partida-card">
+            <div class="partida-header">
+              <div class="partida-title">${partida.prova} - ${partida.categoria || '15-17'}</div>
+              <div class="status-badge ${statusClass}">${statusText}</div>
+            </div>
+            
+            <div class="partida-info">
+              <div class="info-item">
+                <span>${partida.local}</span>
+              </div>
+              <div class="info-item">
+                <span>${partida.horario}</span>
+              </div>
+              <div class="info-item">
+                <span>${partida.fase}</span>
+              </div>
+            </div>
+            
+            ${atletasHTML}
+            
+            <div class="partida-details">
+              ${partida.observacoes ? `<div class="observacoes">${partida.observacoes}</div>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        // Código para partidas coletivas e individuais (como xadrez)
+        let placarHTML = '';
+        if (partida.placar1 !== undefined && partida.placar2 !== undefined) {
+          placarHTML = `
+            <div class="placar-container">
+              <div class="equipe">
+                <div class="equipe-nome">${partida.equipe1}</div>
+                <div class="equipe-placar">${partida.placar1}</div>
+              </div>
+              <div class="vs-text">VS</div>
+              <div class="equipe">
+                <div class="equipe-nome">${partida.equipe2}</div>
+                <div class="equipe-placar">${partida.placar2}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          placarHTML = `
+            <div class="placar-container">
+              <div class="equipe">
+                <div class="equipe-nome">${partida.equipe1}</div>
+              </div>
+              <div class="vs-text">VS</div>
+              <div class="equipe">
+                <div class="equipe-nome">${partida.equipe2}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="partida-card">
+            <div class="partida-header">
+              <div class="partida-title">${partida.fase}</div>
+              <div class="status-badge ${statusClass}">${statusText}</div>
+            </div>
+            
+            <div class="partida-info">
+              <div class="info-item">
+                <span>${partida.local}</span>
+              </div>
+              <div class="info-item">
+                <span>${partida.horario}</span>
+              </div>
+              <div class="info-item">
+                <span>Categoria: ${partida.categoria || '15-17'}</span>
+              </div>
+            </div>
+            
+            ${placarHTML}
+            
+            <div class="partida-details">
+              ${partida.observacoes ? `<div class="observacoes">${partida.observacoes}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Criar tabs e conteúdos
+    modalidades.forEach((modalidade, index) => {
+      // Criar botão da tab
+      const tabButton = document.createElement('button');
+      tabButton.className = 'tab-button';
+      tabButton.innerHTML = `${modalidade.icon} ${modalidade.nome}`;
+      tabButton.setAttribute('data-tab', modalidade.id);
+      
+      if (index === 0) tabButton.classList.add('active');
+      
+      tabButton.addEventListener('click', () => {
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        tabButton.classList.add('active');
+        
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.getElementById(`content-${modalidade.id}`).classList.add('active');
+      });
+      
+      tabsContainer.appendChild(tabButton);
+
+      // Criar conteúdo da tab com sub-abas para categorias
+      const tabContent = document.createElement('div');
+      tabContent.className = 'tab-content';
+      tabContent.id = `content-${modalidade.id}`;
+      
+      if (index === 0) tabContent.classList.add('active');
+      
+      tabContent.innerHTML = `
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Carregando partidas...</p>
+        </div>
+      `;
+      
+      tabContentsContainer.appendChild(tabContent);
+
+      // Carregar dados do Firebase
+      const partidasRef = ref(db, 'partidas/' + modalidade.nome);
+      onValue(partidasRef, snapshot => {
+        const partidas = [];
+        snapshot.forEach(child => {
+          partidas.push({ id: child.key, ...child.val() });
+        });
+        
+        // Criar sub-abas para categorias sempre, mesmo sem partidas
+        const categorias = ['12-14', '15-17'];
+        let subTabsHTML = '<div class="sub-tabs">';
+        let subContentHTML = '<div class="sub-tabs-content">';
+        
+        if (partidas.length === 0) {
+          // Se não há partidas, criar sub-abas vazias
+          categorias.forEach((categoria, catIndex) => {
+            // Sub-tab button
+            subTabsHTML += `
+              <button class="sub-tab-button ${catIndex === 1 ? 'active' : ''}" 
+                      data-subtab="${modalidade.id}-${categoria}">
+                ${categoria}
+              </button>
+            `;
+            
+            // Sub-tab content
+            subContentHTML += `
+              <div class="sub-tab-content ${catIndex === 1 ? 'active' : ''}" 
+                   id="subcontent-${modalidade.id}-${categoria}">
+                <div class="empty-state">
+                  <div style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;">📋</div>
+                  <h3>Nenhuma partida registrada</h3>
+                  <p>Nenhuma partida encontrada para ${categoria}</p>
+                </div>
+              </div>
+            `;
+          });
+          
+          subTabsHTML += '</div>';
+          subContentHTML += '</div>';
+          
+          tabContent.innerHTML = subTabsHTML + subContentHTML;
+          
+          // Adicionar event listeners para sub-tabs
+          const subTabButtons = tabContent.querySelectorAll('.sub-tab-button');
+          subTabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+              const subTabId = button.getAttribute('data-subtab');
+              
+              // Remover active de todas as sub-tabs
+              subTabButtons.forEach(btn => btn.classList.remove('active'));
+              tabContent.querySelectorAll('.sub-tab-content').forEach(content => content.classList.remove('active'));
+              
+              // Adicionar active na sub-tab clicada
+              button.classList.add('active');
+              document.getElementById(`subcontent-${subTabId}`).classList.add('active');
+            });
+          });
+                  } else {
+            // Ordenar partidas por timestamp (mais recentes primeiro)
+            partidas.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            // Agrupar partidas por categoria
+            const partidasPorCategoria = {
+              '12-14': [],
+              '15-17': []
+            };
+            
+            partidas.forEach(partida => {
+              // Para modalidades individuais como atletismo e xadrez, se não tiver categoria, não categorizar
+              let categoria = partida.categoria;
+              
+              // Se não tiver categoria definida, usar default baseado na modalidade
+              if (!categoria || categoria.trim() === '') {
+                // Para atletismo e xadrez, usar categoria padrão se não especificada
+                // NOTA: Se "Atletismo feminino" e "Xadrez feminino" aparecem sem categoria,
+                // verificar se os dados no Firebase têm o campo 'categoria' preenchido
+                categoria = '15-17'; // Default para 15-17 se não especificado
+              }
+              
+              // Garantir que a partida tenha a categoria definida para exibição
+              partida.categoria = categoria;
+              
+              if (partidasPorCategoria[categoria]) {
+                partidasPorCategoria[categoria].push(partida);
+              }
+            });
+            
+            // Usar as sub-abas já criadas e preencher com as partidas
+            categorias.forEach((categoria, catIndex) => {
+              const partidasCategoria = partidasPorCategoria[categoria];
+              
+              // Sub-tab button (já criado)
+              subTabsHTML += `
+                <button class="sub-tab-button ${catIndex === 1 ? 'active' : ''}" 
+                        data-subtab="${modalidade.id}-${categoria}">
+                  ${categoria}
+                </button>
+              `;
+              
+              // Sub-tab content
+              subContentHTML += `
+                <div class="sub-tab-content ${catIndex === 1 ? 'active' : ''}" 
+                     id="subcontent-${modalidade.id}-${categoria}">
+                  ${partidasCategoria.length > 0 
+                    ? `<div class="cards-grid">
+                         ${partidasCategoria.map(partida => formatPartidaCard(partida)).join('')}
+                       </div>`
+                    : `<div class="empty-state">
+                         <div style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;">📋</div>
+                         <h3>Nenhuma partida registrada</h3>
+                         <p>Nenhuma partida encontrada para ${categoria}</p>
+                       </div>`
+                  }
+                </div>
+              `;
+            });
+            
+            subTabsHTML += '</div>';
+            subContentHTML += '</div>';
+            
+            tabContent.innerHTML = subTabsHTML + subContentHTML;
+            
+            // Adicionar event listeners para sub-tabs
+            const subTabButtons = tabContent.querySelectorAll('.sub-tab-button');
+            subTabButtons.forEach(button => {
+              button.addEventListener('click', () => {
+                const subTabId = button.getAttribute('data-subtab');
+                
+                // Remover active de todas as sub-tabs
+                subTabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContent.querySelectorAll('.sub-tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Adicionar active na sub-tab clicada
+                button.classList.add('active');
+                document.getElementById(`subcontent-${subTabId}`).classList.add('active');
+              });
+            });
+          }
+      }, error => {
+        tabContent.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.5;">❌</div>
+            <h3>Erro ao carregar</h3>
+            <p>Não foi possível carregar as partidas. Tente novamente.</p>
+          </div>
+        `;
+      });
+    });
+
+    // Sistema de Avisos
+    const avisosBtn = document.getElementById('avisosBtn');
+    const avisosModal = document.getElementById('avisosModal');
+    const closeAvisos = document.getElementById('closeAvisos');
+    const avisosContent = document.getElementById('avisosContent');
+
+    // Abrir modal de avisos
+    avisosBtn.addEventListener('click', function() {
+      avisosModal.style.display = 'block';
+      carregarAvisos();
+    });
+
+    // Fechar modal de avisos
+    closeAvisos.addEventListener('click', function() {
+      avisosModal.style.display = 'none';
+    });
+
+    // Fechar modal clicando fora dele
+    window.addEventListener('click', function(event) {
+      if (event.target === avisosModal) {
+        avisosModal.style.display = 'none';
+      }
+    });
+
+    // Função para carregar avisos do Firebase
+    function carregarAvisos() {
+      const avisosRef = ref(db, 'avisos');
+      
+      onValue(avisosRef, (snapshot) => {
+        const avisos = [];
+        snapshot.forEach((child) => {
+          avisos.push({
+            id: child.key,
+            ...child.val()
+          });
+        });
+
+        // Ordenar avisos por data (mais recentes primeiro)
+        avisos.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+        if (avisos.length === 0) {
+          avisosContent.innerHTML = `
+            <div class="sem-avisos">
+              <div style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;">📢</div>
+              <h3>Nenhum aviso disponível</h3>
+              <p>Aguardando avisos importantes...</p>
+            </div>
+          `;
+        } else {
+          avisosContent.innerHTML = avisos.map(aviso => `
+            <div class="aviso-item">
+              <div class="aviso-titulo">${aviso.titulo}</div>
+              <div class="aviso-mensagem">${aviso.mensagem}</div>
+              <div class="aviso-data">${formatarData(aviso.timestamp)}</div>
+            </div>
+          `).join('');
+        }
+      }, (error) => {
+        avisosContent.innerHTML = `
+          <div class="sem-avisos">
+            <div style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;">❌</div>
+            <h3>Erro ao carregar avisos</h3>
+            <p>Não foi possível carregar os avisos. Tente novamente.</p>
+          </div>
+        `;
+      });
+    }
+
+    // Função para formatar data
+    function formatarData(timestamp) {
+      if (!timestamp) return 'Data não informada';
+      
+      try {
+        const date = new Date(timestamp);
+        return date.toLocaleString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (error) {
+        return 'Data inválida';
+      }
+    }
+
+    // Sistema de Contador de Visitantes
+    const visitorCounter = document.getElementById('visitorCounter');
+    const visitorNumber = document.getElementById('visitorNumber');
+    
+    // Função para incrementar contador de visitantes
+    function incrementarVisitante() {
+      // Verificar se já existe uma sessão ativa
+      const sessionKey = localStorage.getItem('jetsVisitorSession');
+      if (sessionKey) {
+        console.log('👤 Visitante já contado nesta sessão:', sessionKey);
+        return; // Já contou este visitante nesta sessão
+      }
+      
+      // Gerar ID único para esta sessão
+      const sessionId = Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      
+      // Salvar sessão no localStorage
+      localStorage.setItem('jetsVisitorSession', sessionId);
+      
+      console.log('🆕 Nova sessão criada:', sessionId);
+      
+      // Adicionar visitante ao Firebase
+      const novoVisitante = {
+        sessionId: sessionId,
+        timestamp: Date.now(),
+        userAgent: navigator.userAgent.substring(0, 100), // Primeiros 100 caracteres
+        data: new Date().toLocaleDateString('pt-BR'),
+        hora: new Date().toLocaleTimeString('pt-BR')
+      };
+      
+      const visitantesRefPush = ref(db, 'visitantes');
+      push(visitantesRefPush, novoVisitante).then(() => {
+        console.log('✅ Visitante registrado:', sessionId);
+        atualizarContador();
+      }).catch(error => {
+        console.error('❌ Erro ao registrar visitante:', error);
+      });
+    }
+    
+    // Função para atualizar o contador na tela
+    function atualizarContador() {
+      const visitantesRef = ref(db, 'visitantes');
+      
+      onValue(visitantesRef, (snapshot) => {
+        let total = 0;
+        snapshot.forEach(() => {
+          total++;
+        });
+        
+        visitorNumber.textContent = total;
+        visitorCounter.style.display = 'flex';
+        
+        console.log(`👥 Total de visitantes: ${total}`);
+      }, (error) => {
+        console.error('❌ Erro ao carregar contador:', error);
+      });
+    }
+    
+    // Função para limpar sessões antigas (mais de 24 horas)
+    function limparSessoesAntigas() {
+      const sessionKey = localStorage.getItem('jetsVisitorSession');
+      if (sessionKey) {
+        const sessionTime = parseInt(sessionKey.split('_')[0]);
+        const currentTime = Date.now();
+        const hoursSinceSession = (currentTime - sessionTime) / (1000 * 60 * 60);
+        
+        if (hoursSinceSession > 24) {
+          console.log('🧹 Limpando sessão antiga');
+          localStorage.removeItem('jetsVisitorSession');
+        }
+      }
+    }
+    
+    // Inicializar contador quando a página carregar
+    document.addEventListener('DOMContentLoaded', function() {
+      limparSessoesAntigas();
+      incrementarVisitante();
+    });
+  </script>
+</body>
+</html>
